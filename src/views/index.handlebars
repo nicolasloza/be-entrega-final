@@ -1,0 +1,52 @@
+<h1>Catalogo de productos</h1>
+
+<form method="GET" action="/products" class="row" style="margin-bottom: 16px;">
+    <label>Limit:
+        <input type="number" min="1" name="limit" value="{{filters.limit}}" />
+    </label>
+    <label>Sort:
+        <select name="sort">
+            <option value="" {{#unless filters.sort}}selected{{/unless}}>Sin orden</option>
+            <option value="asc" {{#if filters.isAsc}}selected{{/if}}>Precio asc</option>
+            <option value="desc" {{#if filters.isDesc}}selected{{/if}}>Precio desc</option>
+        </select>
+    </label>
+    <label>Query:
+        <input type="text" name="query" value="{{filters.query}}" placeholder="categoria | true/false | available" />
+    </label>
+    <label>Cart ID:
+        <input id="cartIdInput" type="text" name="cid" value="{{cartId}}" placeholder="ObjectId carrito" />
+    </label>
+    <button type="submit">Aplicar</button>
+</form>
+
+<p class="muted">Pagina actual: {{filters.page}}</p>
+
+{{#if products.length}}
+    <div class="grid">
+        {{#each products}}
+            <article class="card">
+                <h3>{{this.title}}</h3>
+                <p class="muted">{{this.category}}</p>
+                <p>${{this.price}} | Stock: {{this.stock}}</p>
+                <div class="row">
+                    <a href="/products/{{this._id}}">Ver detalle</a>
+                    <button type="button" class="addToCartBtn" data-product-id="{{this._id}}">Agregar al carrito</button>
+                </div>
+            </article>
+        {{/each}}
+    </div>
+{{else}}
+    <p>No hay productos para mostrar.</p>
+{{/if}}
+
+<div class="row" style="margin-top: 16px;">
+    {{#if hasPrevPage}}
+        <a href="{{prevLink}}">Anterior</a>
+    {{/if}}
+    {{#if hasNextPage}}
+        <a href="{{nextLink}}">Siguiente</a>
+    {{/if}}
+</div>
+
+<script src="/js/products.js"></script>

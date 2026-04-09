@@ -1,0 +1,22 @@
+<article class="card">
+    <h1>{{product.title}}</h1>
+    <p>{{product.description}}</p>
+    <p><strong>Categoria:</strong> {{product.category}}</p>
+    <p><strong>Precio:</strong> ${{product.price}}</p>
+    <p><strong>Stock:</strong> {{product.stock}}</p>
+    <p><strong>Estado:</strong> {{#if product.status}}Activo{{else}}Inactivo{{/if}}</p>
+</article>
+
+<section style="margin-top: 16px;">
+    <h2>Agregar al carrito</h2>
+    <div class="row">
+        <input id="detailCartId" type="text" placeholder="ObjectId del carrito" />
+        <input id="detailQuantity" type="number" min="1" value="1" />
+        <button id="addFromDetail" data-product-id="{{product._id}}">Agregar</button>
+    </div>
+    <p id="detailMessage" class="muted"></p>
+</section>
+
+<p><a href="/products">Volver al listado</a></p>
+
+<script src="/js/products.js"></script>

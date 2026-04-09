@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 980px; margin: 24px auto; padding: 0 12px; }
+        .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+        .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; }
+        .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .muted { color: #666; }
+        form { margin: 0; }
+        input, select, button { padding: 6px; }
+    </style>
+</head>
+<body>
+    <nav class="row" style="margin-bottom: 16px;">
+        <a href="/products">Productos</a>
+    </nav>
+    {{{body}}}
+</body>
+</html>
